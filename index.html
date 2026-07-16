@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>論文口試要怎麼準備?口試生存指南 ・ 口委奪命連環問產生器</title>
+<meta name="description" content="論文口試、學位答辯好緊張?這個小站收集口委最經典的奪命連環問,每一題都附上生存建議,還整理口試準備法則,陪你撐過人生最長的那 90 分鐘。For everyone facing their thesis defense.">
+<meta name="keywords" content="論文口試,口試準備,thesis defense,學位口試,答辯,口委問題,碩士口試,博士口試,oral defense">
+<meta property="og:title" content="論文口試要怎麼準備?口試生存指南">
+<meta property="og:description" content="收集口委最經典的奪命連環問,每一題都附生存建議。按一下,讓口委再問你一題——然後活下來。">
+<meta property="og:type" content="website">
+<style>
+  :root{
+    --bg:#131218; --bg2:#1b1922; --ink:#cdc7d2; --muted:#736c7d;
+    --accent:#c9505a; --gold:#c9a24e; --mood:#9a8f96; --paper:#1b1922; --line:#2b2734;
+    --stamp:#c9505a; --card-grad1:#1b1922; --card-grad2:#151319;
+    --btn:#201d29; --btn-hover:#2a2636; --q:150,140,165;
+    --primary-grad1:#2b1c20; --primary-grad2:#211619; --primary-border:#5c3239; --primary-ink:#e6b7bd;
+  }
+  [data-theme="light"]{
+    --bg:#efece9; --bg2:#f6f4f1; --ink:#3a3640; --muted:#8a8494;
+    --accent:#b23f49; --gold:#a9822f; --mood:#7a7280; --paper:#fffdfb; --line:#e5e0db;
+    --stamp:#b23f49; --card-grad1:#fffdfb; --card-grad2:#f5f1ee;
+    --btn:#eeeae6; --btn-hover:#e4ded9; --q:150,140,150;
+    --primary-grad1:#f3e5e6; --primary-grad2:#ecd9db; --primary-border:#d8b4b8; --primary-ink:#8a343c;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1100px 560px at 50% -12%, color-mix(in srgb, var(--accent) 16%, transparent) 0%, transparent 60%),
+      linear-gradient(180deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 72%, #000) 100%);
+    color:var(--ink);
+    font-family:"Georgia","Songti TC","Noto Serif TC",serif;
+    min-height:100vh; overflow-x:hidden; line-height:1.7;
+    transition:background .5s, color .5s;
+  }
+  #qmarks{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.55;}
+  .content{position:relative;z-index:2;max-width:760px;margin:0 auto;padding:64px 22px 100px;}
+
+  #theme{position:fixed;top:18px;right:18px;z-index:5;width:44px;height:44px;border-radius:50%;
+    border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;
+    display:flex;align-items:center;justify-content:center;line-height:1;padding:0;
+    font-size:20px;font-family:-apple-system,"Segoe UI Emoji","Apple Color Emoji",sans-serif;
+    box-shadow:0 6px 20px rgba(0,0,0,.25);transition:background .25s,border-color .25s,transform .25s;}
+  #theme:hover{transform:scale(1.08);border-color:var(--accent);}
+
+  header{text-align:center;margin-bottom:44px;}
+  .kicker{letter-spacing:.35em;text-transform:uppercase;font-size:12px;color:var(--muted);font-family:-apple-system,"PingFang TC",sans-serif;}
+  h1{font-size:clamp(28px,6vw,44px);font-weight:400;margin:.4em 0 .2em;color:var(--ink);}
+  h1 .sub{display:block;font-size:15px;color:var(--muted);letter-spacing:.05em;margin-top:14px;font-style:italic;}
+  .envelope{font-size:40px;}
+  .starbar{margin-top:22px;display:flex;justify-content:center;align-items:center;gap:14px;flex-wrap:wrap;}
+  .star-cta{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(180deg,#2b2410,#221d0c);
+    color:#f0d98a;border:1px solid #6a5720;border-radius:999px;padding:10px 20px;font-size:14px;font-weight:700;
+    font-family:-apple-system,"PingFang TC",sans-serif;text-decoration:none;box-shadow:0 6px 22px rgba(201,162,78,.18);
+    transition:transform .2s,box-shadow .2s,filter .2s;}
+  .star-cta:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 10px 28px rgba(201,162,78,.28);}
+  [data-theme="light"] .star-cta{background:linear-gradient(180deg,#fbf0d0,#f4e6b8);color:#8a6a1e;border-color:#d8bd72;}
+  .gh-fallback{display:inline-flex;}
+
+  .card{background:linear-gradient(180deg,var(--card-grad1),var(--card-grad2));
+    border:1px solid var(--line);border-radius:16px;padding:34px 30px;
+    box-shadow:0 30px 80px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,255,255,.03);
+    position:relative;overflow:hidden;}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;
+    background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:.55;}
+  .stamp{position:absolute;top:18px;right:-28px;transform:rotate(15deg);
+    border:3px solid var(--stamp);color:var(--stamp);padding:4px 38px;font-family:-apple-system,"PingFang TC",sans-serif;
+    font-weight:800;letter-spacing:.16em;font-size:15px;opacity:.64;border-radius:4px;}
+  .letterhead{font-size:12px;letter-spacing:.15em;color:var(--muted);text-transform:uppercase;
+    font-family:-apple-system,sans-serif;margin-bottom:20px;border-bottom:1px dashed var(--line);padding-bottom:14px;}
+  #quote{font-size:clamp(20px,3.6vw,26px);min-height:150px;color:var(--ink);transition:opacity .4s;}
+  #quote .zh{display:block;margin-top:18px;font-size:15px;color:var(--mood);font-style:normal;
+    font-family:"Songti TC","Noto Serif TC",serif;line-height:1.85;}
+  .sign{margin-top:22px;font-size:14px;color:var(--muted);font-style:italic;text-align:right;}
+
+  .btn-row{display:flex;gap:12px;justify-content:center;margin-top:30px;flex-wrap:wrap;}
+  button{font-family:-apple-system,"PingFang TC",sans-serif;background:var(--btn);color:var(--ink);
+    border:1px solid var(--line);padding:13px 26px;border-radius:10px;font-size:15px;cursor:pointer;
+    transition:background .2s,border-color .2s,transform .2s;}
+  button:hover{background:var(--btn-hover);border-color:var(--accent);transform:translateY(-1px);}
+  button.primary{background:linear-gradient(180deg,var(--primary-grad1),var(--primary-grad2));
+    border-color:var(--primary-border);color:var(--primary-ink);}
+  button.primary:hover{border-color:var(--accent);filter:brightness(1.06);}
+  .counter{text-align:center;color:var(--muted);font-size:13px;margin-top:20px;font-family:-apple-system,sans-serif;font-style:italic;}
+
+  .share{display:flex;gap:10px;justify-content:center;align-items:center;margin-top:24px;flex-wrap:wrap;}
+  .share .lbl{font-size:12px;color:var(--muted);font-family:-apple-system,sans-serif;letter-spacing:.15em;text-transform:uppercase;margin-right:4px;}
+  .share a,.share button.s{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;
+    border-radius:50%;border:1px solid var(--line);background:var(--paper);color:var(--ink);cursor:pointer;
+    text-decoration:none;font-size:15px;font-family:-apple-system,sans-serif;font-weight:600;transition:.2s;padding:0;}
+  .share a:hover,.share button.s:hover{transform:translateY(-2px);border-color:var(--accent);color:var(--accent);}
+  .share svg{width:18px;height:18px;fill:currentColor;}
+
+  .section-title{text-align:center;margin:80px 0 8px;font-size:26px;font-weight:400;color:var(--ink);}
+  .section-sub{text-align:center;color:var(--muted);font-size:14px;margin-bottom:40px;font-family:-apple-system,sans-serif;}
+  .reason{background:var(--bg2);border:1px solid var(--line);border-left:3px solid var(--accent);
+    border-radius:10px;padding:20px 22px;margin-bottom:16px;transition:.25s;}
+  .reason:hover{border-left-color:var(--gold);transform:translateX(4px);}
+  .reason .rank{font-family:-apple-system,sans-serif;font-size:12px;color:var(--muted);letter-spacing:.1em;}
+  .reason .en{font-size:18px;color:var(--ink);margin:6px 0 8px;font-weight:600;}
+  .reason .zh{font-size:15px;color:var(--mood);line-height:1.85;}
+
+  footer{text-align:center;margin-top:70px;color:var(--muted);font-size:13px;
+    font-family:-apple-system,sans-serif;line-height:1.9;}
+  footer a{color:var(--accent);text-decoration:none;border-bottom:1px dotted var(--accent);}
+  .tools{margin-top:22px;padding-top:18px;border-top:1px solid var(--line);}
+  .tools a{font-weight:600;}
+  .contribute{margin-top:10px;}
+  .hr{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:60px 0;}
+  .longform{max-width:640px;margin:0 auto;padding:0 4px;}
+  .longform p{color:var(--ink);font-size:16px;line-height:1.95;margin:0 0 18px;opacity:.92;}
+  .longform p .k{color:var(--accent);font-weight:600;}
+  .longform .en{font-size:14px;color:var(--muted);font-style:italic;margin-top:26px;}
+</style>
+</head>
+<body>
+<canvas id="qmarks"></canvas>
+<button id="theme" title="切換日間/夜間" onclick="toggleTheme()">☀️</button>
+<div class="content">
+
+  <header>
+    <div class="envelope">🎓</div>
+    <div class="kicker">學位論文口試 · Thesis Defense</div>
+    <h1>口試生存指南
+      <span class="sub">獻給每一個在口委面前、撐過人生最長 90 分鐘的人</span>
+    </h1>
+    <div class="starbar">
+      <a class="github-button" href="https://github.com/stwater20/thesis-defense-survival"
+         data-color-scheme="no-preference: dark; light: dark; dark: dark;"
+         data-icon="octicon-star" data-size="large" data-show-count="true"
+         aria-label="Star stwater20/thesis-defense-survival on GitHub">Star</a>
+      <a class="star-cta gh-fallback" href="https://github.com/stwater20/thesis-defense-survival" target="_blank" rel="noopener">
+        ⭐ 覺得有用?幫這個專案按顆星
+      </a>
+    </div>
+  </header>
+
+  <div class="card">
+    <div class="stamp">答辯中</div>
+    <div class="letterhead">學位論文口試 · 委員會 · 第 <span id="msid">—</span> 題</div>
+    <div id="quote"></div>
+    <div class="sign" id="sign">— 你的口試委員會</div>
+  </div>
+
+  <div class="btn-row">
+    <button class="primary" onclick="nextQ()">口委再問我一題 · Next question</button>
+    <button onclick="saveImage()">存成圖片 · Save as image</button>
+    <button onclick="copyQuote()">複製這一題 · Copy</button>
+  </div>
+
+  <div class="share">
+    <span class="lbl">Share</span>
+    <a id="sh-x" target="_blank" rel="noopener" title="分享到 X / Twitter">
+      <svg viewBox="0 0 24 24"><path d="M18.9 1.9h3.6l-7.9 9 9.3 12.3h-7.3l-5.7-7.5-6.5 7.5H.7l8.4-9.6L0 1.9h7.5l5.2 6.9 6.2-6.9Zm-1.3 19.5h2L6.5 3.9h-2.1l13.2 17.5Z"/></svg>
+    </a>
+    <a id="sh-fb" target="_blank" rel="noopener" title="分享到 Facebook">
+      <svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12Z"/></svg>
+    </a>
+    <a id="sh-line" target="_blank" rel="noopener" title="分享到 LINE">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 5.6 2 10.1c0 4 3.6 7.4 8.4 8 .3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.6 1.1-.5 6-3.5 8.1-6C21.5 13.4 22 11.8 22 10.1 22 5.6 17.5 2 12 2ZM8 12.8H6c-.2 0-.4-.2-.4-.4V8.9c0-.2.2-.4.4-.4s.4.2.4.4V12h1.6c.2 0 .4.2.4.4s-.2.4-.4.4Zm1.6-.4c0 .2-.2.4-.4.4s-.4-.2-.4-.4V8.9c0-.2.2-.4.4-.4s.4.2.4.4v3.5Zm4.2 0c0 .2-.1.3-.3.4h-.1c-.1 0-.3-.1-.3-.2l-1.5-2v1.8c0 .2-.2.4-.4.4s-.4-.2-.4-.4V8.9c0-.2.1-.3.3-.4.1 0 .3 0 .4.2l1.5 2V8.9c0-.2.2-.4.4-.4s.4.2.4.4v3.5Zm3-2.1c.2 0 .4.2.4.4s-.2.4-.4.4h-1.1v.9h1.1c.2 0 .4.2.4.4s-.2.4-.4.4h-1.5c-.2 0-.4-.2-.4-.4V8.9c0-.2.2-.4.4-.4h1.5c.2 0 .4.2.4.4s-.2.4-.4.4h-1.1v.9h1.1Z"/></svg>
+    </a>
+    <a id="sh-th" target="_blank" rel="noopener" title="分享到 Threads">
+      <svg viewBox="0 0 24 24"><path d="M12.2 22h-.1c-2.9 0-5.1-.9-6.6-2.7C4.1 17.6 3.4 15.2 3.4 12v0c0-3.2.7-5.6 2.1-7.3C7 2.9 9.2 2 12.1 2h.1c2.2 0 4 .5 5.4 1.5 1.3 1 2.2 2.3 2.7 4l-2 .6c-.8-2.6-2.6-3.9-6.1-4h0c-2.3 0-4 .7-5 2-1 1.3-1.5 3.2-1.5 5.9v0c0 2.7.5 4.6 1.5 5.9 1 1.3 2.7 2 5 2h0c2.1 0 3.4-.5 4.6-1.6 1.3-1.3 1.3-2.9 1-3.8-.2-.6-.6-1.1-1.2-1.5-.1 1.1-.4 2-1 2.7-.8.9-2 1.4-3.5 1.4-1.1 0-2.1-.3-2.8-.9-.8-.7-1.2-1.6-1.2-2.6 0-2 1.6-3.4 4.2-3.4.7 0 1.4.1 2 .2 0-.5-.2-.9-.4-1.2-.4-.4-.9-.6-1.7-.6h0c-1 0-1.7.4-2.1 1.2l-1.8-1c.8-1.4 2.1-2.1 3.9-2.1h0c2.6 0 4.1 1.6 4.3 4.3l0 .1c1.4.7 2.4 1.8 2.9 3.2.6 1.8.3 4.2-1.6 6.1C16.5 21.3 14.6 22 12.2 22Zm-.7-8.5c-1.6 0-2.3.7-2.3 1.4 0 .8.9 1.3 1.9 1.3.9 0 2.1-.3 2.3-2.4-.6-.2-1.2-.3-1.9-.3Z"/></svg>
+    </a>
+    <button class="s" title="複製連結" onclick="copyLink()">🔗</button>
+    <button class="s" id="native-share" title="系統分享" style="display:none" onclick="nativeShare()">⇪</button>
+  </div>
+
+  <div class="counter" id="counter">口委已經問了 0 題。你還站著。這就是勝利。</div>
+
+  <div class="hr"></div>
+
+  <h2 class="section-title">口試生存法則</h2>
+  <p class="section-sub">Survival rules — 每一條都能馬上用</p>
+  <div id="reasons"></div>
+
+  <div class="hr"></div>
+
+  <h2 class="section-title">論文口試要怎麼準備?</h2>
+  <div class="longform">
+    <p>走進口試教室的那一刻,心跳大概是平常的兩倍。但請記得:<span class="k">口試不是要考倒你,而是要確認這本論文是你的。</span> 口委問得再刁,多半是想看你懂不懂自己在做什麼——而全世界最懂這本論文的人,就是你。</p>
+    <p>最有效的準備,其實很土法煉鋼:先把『我的貢獻是什麼』練成一句話;把最可能被問的十題自己先問一遍;每一張投影片都練到能徒手講解;主動把研究限制講清楚,別等口委來抓。讀過每位口委的代表作,你就知道哪裡是地雷、哪裡是送分區。</p>
+    <p>真的被問倒了也沒關係——<span class="k">『這點我還沒想到,謝謝老師,我會補上』</span> 是最安全的答案,遠比硬凹好。深呼吸、慢慢講、誠實面對。這個小站不會幫你寫論文,但會在你緊張到睡不著的前一晚,陪你把最可怕的問題先笑著預演一遍。你可以的。</p>
+    <p class="en">A thesis defense isn't there to fail you — it's there to confirm the work is yours. Rehearse your one-sentence contribution, pre-ask the ten scariest questions, and be able to explain every slide by heart. When stumped, "I hadn't considered that — thank you, I'll look into it" is the safest answer. Breathe. You know this work better than anyone in the room.</p>
+  </div>
+
+  <footer>
+    獻給每一個口試前一晚睡不著、把講稿念到天亮的人。<br>
+    For everyone who can't sleep the night before, rehearsing till dawn.<br>
+    <span style="opacity:.75">口委只是想確認你懂自己在做什麼。深呼吸,你比誰都懂這本論文。</span>
+    <div class="contribute" style="margin-top:16px">
+      論文旅程的其他站:<a href="https://cant-write-my-paper.sectools.tw" target="_blank" rel="noopener">寫不出來</a>・<a href="https://still-under-review.sectools.tw" target="_blank" rel="noopener">等待審查</a>・<a href="https://we-are-pleased-to-inform-you.sectools.tw" target="_blank" rel="noopener">恭喜錄取</a>・<a href="https://we-regret-to-inform-you.sectools.tw" target="_blank" rel="noopener">被拒絕</a>
+    </div>
+    <div class="contribute">
+      有你被口委問過的經典題?歡迎 <a href="https://github.com/stwater20/thesis-defense-survival/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">發 PR 貢獻</a>,順手按顆 ⭐
+    </div>
+    <div class="tools">
+      更多工具 / More tools → <a href="https://sectools.tw/tools" target="_blank" rel="noopener">sectools.tw/tools</a>
+    </div>
+  </footer>
+</div>
+
+<!-- 資料檔:想加題目請編輯 quotes.js;想加法則請編輯 reasons.js -->
+<script src="quotes.js"></script>
+<script src="reasons.js"></script>
+<script async defer src="https://buttons.github.io/buttons.js"></script>
+<script>
+const QUOTES = (window.QUOTES && window.QUOTES.length) ? window.QUOTES
+  : [{en:"Even the data file failed its defense.", zh:"連資料檔都沒通過口試。"}];
+const REASONS = window.REASONS || [];
+const signs = ["— 你的口試委員會","— 口委 A","— 口委 B(手上有紅筆)","— 指導教授(在旁邊冒汗)","— 委員會全體","— Committee Member #2"];
+
+let count = 0, current = 0;
+const SITE = location.href.split('#')[0].split('?')[0];
+
+function pick(prev, n){ let i; do{ i=Math.floor(Math.random()*n);}while(i===prev && n>1); return i; }
+
+function updateShare(){
+  const q=QUOTES[current];
+  const text=`口委:「${q.en}」— ${q.zh}`;
+  const u=encodeURIComponent(SITE), t=encodeURIComponent(text);
+  document.getElementById('sh-x').href=`https://twitter.com/intent/tweet?text=${t}&url=${u}`;
+  document.getElementById('sh-fb').href=`https://www.facebook.com/sharer/sharer.php?u=${u}`;
+  document.getElementById('sh-line').href=`https://social-plugins.line.me/lineit/share?url=${u}&text=${t}`;
+  document.getElementById('sh-th').href=`https://www.threads.net/intent/post?text=${t}%20${u}`;
+}
+
+function nextQ(){
+  const box=document.getElementById('quote');
+  box.style.opacity=0;
+  setTimeout(()=>{
+    current=pick(current,QUOTES.length);
+    const q=QUOTES[current];
+    box.innerHTML=`“${q.en}”<span class="zh">🛟 ${q.zh}</span>`;
+    document.getElementById('sign').textContent=signs[Math.floor(Math.random()*signs.length)];
+    document.getElementById('msid').textContent=String(Math.floor(1+Math.random()*20));
+    box.style.opacity=1;
+    count++;
+    document.getElementById('counter').textContent=`口委已經問了 ${count} 題。你還站著。這就是勝利。`;
+    updateShare();
+  },300);
+}
+
+function flash(msg){
+  const c=document.getElementById('counter'); const t=c.textContent;
+  c.textContent=msg; setTimeout(()=>c.textContent=t,1600);
+}
+function copyQuote(){
+  const q=QUOTES[current];
+  navigator.clipboard.writeText(`口委:「${q.en}」\n🛟 ${q.zh}`).then(()=>flash("已複製這一題(含生存建議)🎓")).catch(()=>{});
+}
+function copyLink(){
+  navigator.clipboard.writeText(SITE).then(()=>flash("已複製網站連結 🔗")).catch(()=>{});
+}
+function nativeShare(){
+  const q=QUOTES[current];
+  navigator.share({title:"口試生存指南",text:`口委:「${q.en}」— ${q.zh}`,url:SITE}).catch(()=>{});
+}
+
+/* ---- save current question as an image ---- */
+function roundRect(g,x,y,w,h,r){
+  g.beginPath(); g.moveTo(x+r,y);
+  g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r);
+  g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath();
+}
+function wrapText(g,text,maxWidth){
+  const lines=[]; let line='';
+  for(const ch of text){
+    const test=line+ch;
+    if(g.measureText(test).width>maxWidth && line!==''){
+      if(ch===' '){ lines.push(line); line=''; continue; }
+      const sp=line.lastIndexOf(' ');
+      if(sp>0 && /[A-Za-z0-9.,;:!?'"()\-]/.test(ch)){ lines.push(line.slice(0,sp)); line=line.slice(sp+1)+ch; }
+      else { lines.push(line); line=ch; }
+    } else { line=test; }
+  }
+  if(line) lines.push(line);
+  return lines;
+}
+function renderLetterCanvas(){
+  const cs=getComputedStyle(document.documentElement);
+  const v=(n,f)=>{ const s=cs.getPropertyValue(n).trim(); return s||f; };
+  const q=QUOTES[current];
+  const sign=document.getElementById('sign').textContent;
+  const id=document.getElementById('msid').textContent;
+  const W=1080,H=1160;
+  const cv=document.createElement('canvas'); cv.width=W; cv.height=H;
+  const g=cv.getContext('2d');
+
+  g.fillStyle=v('--bg','#131218'); g.fillRect(0,0,W,H);
+  const glow=g.createRadialGradient(W/2,-120,60,W/2,-120,780);
+  glow.addColorStop(0,'rgba('+v('--q','150,140,165')+',0.10)');
+  glow.addColorStop(1,'rgba(0,0,0,0)');
+  g.fillStyle=glow; g.fillRect(0,0,W,H);
+
+  // faint floating question marks
+  g.fillStyle='rgba('+v('--q','150,140,165')+',0.12)';
+  g.font='700 40px Georgia,serif';
+  for(let i=0;i<26;i++){ g.save(); g.translate(Math.random()*W,Math.random()*H); g.rotate((-.3+Math.random()*.6)); g.fillText('?',0,0); g.restore(); }
+
+  g.textAlign='center'; g.textBaseline='alphabetic';
+  g.fillStyle=v('--muted','#736c7d');
+  g.font='600 24px -apple-system,"PingFang TC",sans-serif';
+  g.fillText('學 位 論 文 口 試 · 委 員 會', W/2, 92);
+
+  const cx=70,cy=150,cw=940,chh=860,r=26;
+  roundRect(g,cx,cy,cw,chh,r);
+  const cg=g.createLinearGradient(0,cy,0,cy+chh);
+  cg.addColorStop(0,v('--card-grad1','#1b1922')); cg.addColorStop(1,v('--card-grad2','#151319'));
+  g.fillStyle=cg; g.fill();
+  g.lineWidth=1.5; g.strokeStyle=v('--line','#2b2734'); g.stroke();
+
+  g.save(); roundRect(g,cx,cy,cw,chh,r); g.clip();
+  g.globalAlpha=.55; g.fillStyle=v('--accent','#c9505a'); g.fillRect(cx,cy,cw,5); g.globalAlpha=1;
+  g.restore();
+
+  const padX=cx+56;
+  let ty=cy+92;
+  g.textAlign='left';
+  g.fillStyle=v('--muted','#736c7d');
+  g.font='600 21px -apple-system,"PingFang TC",sans-serif';
+  g.fillText('學位論文口試 · 委員會 · 第 '+id+' 題', padX, ty);
+  ty+=22;
+  g.strokeStyle=v('--line','#2b2734'); g.setLineDash([6,6]); g.lineWidth=1;
+  g.beginPath(); g.moveTo(padX,ty); g.lineTo(cx+cw-56,ty); g.stroke(); g.setLineDash([]);
+  ty+=80;
+
+  g.fillStyle=v('--ink','#cdc7d2');
+  g.font='400 44px Georgia,"Songti TC","Noto Serif TC",serif';
+  wrapText(g,'“'+q.en+'”',cw-112).forEach(l=>{ g.fillText(l,padX,ty); ty+=58; });
+  ty+=28;
+
+  g.fillStyle=v('--mood','#9a8f96');
+  g.font='28px "PingFang TC","Songti TC","Noto Serif TC",serif';
+  wrapText(g,'🛟 '+q.zh,cw-112).forEach(l=>{ g.fillText(l,padX,ty); ty+=42; });
+
+  g.textAlign='right'; g.fillStyle=v('--muted','#736c7d');
+  g.font='italic 26px "PingFang TC",Georgia,serif';
+  g.fillText(sign, cx+cw-56, cy+chh-48);
+
+  g.save();
+  g.translate(cx+cw-140, cy+120); g.rotate(-15*Math.PI/180);
+  g.globalAlpha=.66; g.strokeStyle=v('--stamp','#c9505a'); g.lineWidth=4;
+  roundRect(g,-98,-36,196,72,6); g.stroke();
+  g.fillStyle=v('--stamp','#c9505a'); g.textAlign='center'; g.textBaseline='middle';
+  g.font='800 34px "PingFang TC",-apple-system,sans-serif';
+  g.fillText('答 辯 中',0,3);
+  g.restore(); g.globalAlpha=1; g.textBaseline='alphabetic';
+
+  g.textAlign='center'; g.fillStyle=v('--muted','#736c7d');
+  g.font='500 26px -apple-system,"PingFang TC","Segoe UI Emoji","Apple Color Emoji",sans-serif';
+  g.fillText('thesis-defense-survival.sectools.tw  🎓', W/2, cy+chh+70);
+
+  return cv;
+}
+function saveImage(){
+  try{
+    const cv=renderLetterCanvas();
+    cv.toBlob(function(b){
+      if(!b){ flash("圖片產生失敗,再試一次 🥲"); return; }
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(b); a.download='thesis-defense.png';
+      document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+      flash("已存成圖片,拿去嚇你的同學 🎓");
+    },'image/png');
+  }catch(e){ flash("圖片產生失敗,再試一次 🥲"); }
+}
+
+/* theme */
+function applyTheme(m){
+  document.documentElement.setAttribute('data-theme',m);
+  document.getElementById('theme').textContent = m==='light' ? '🌙' : '☀️';
+}
+function toggleTheme(){
+  const cur=document.documentElement.getAttribute('data-theme')==='light'?'light':'dark';
+  const next=cur==='light'?'dark':'light';
+  applyTheme(next);
+  try{localStorage.setItem('tds-theme',next);}catch(e){}
+}
+(function(){
+  let saved='dark';
+  try{saved=localStorage.getItem('tds-theme')|| (matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');}catch(e){}
+  applyTheme(saved);
+})();
+
+document.getElementById('reasons').innerHTML=REASONS.map((r,i)=>
+  `<div class="reason"><div class="rank">法則 #${i+1}</div>
+   <div class="en">${r.title}</div>
+   <div class="zh">${r.zh}</div></div>`).join('');
+
+if(navigator.share) document.getElementById('native-share').style.display='inline-flex';
+nextQ();
+
+/* ---- drifting question marks ---- */
+const c=document.getElementById('qmarks'), x=c.getContext('2d');
+let W,H,qs;
+function resize(){W=c.width=innerWidth;H=c.height=innerHeight;
+  qs=Array.from({length:Math.min(50,Math.floor(W/28))},()=>({
+    x:Math.random()*W,y:Math.random()*H,sz:16+Math.random()*30,
+    vy:-(0.12+Math.random()*0.3),rot:(-.4+Math.random()*.8),sw:0.2+Math.random()*0.6,ph:Math.random()*6.28,o:.12+Math.random()*.3}));}
+resize(); addEventListener('resize',resize);
+function draw(){
+  x.clearRect(0,0,W,H);
+  const rc=getComputedStyle(document.documentElement).getPropertyValue('--q').trim();
+  qs.forEach(m=>{
+    x.save(); x.translate(m.x,m.y); x.rotate(m.rot);
+    x.fillStyle=`rgba(${rc},${m.o})`; x.font=`700 ${m.sz}px Georgia, serif`; x.fillText('?',0,0);
+    x.restore();
+    m.y+=m.vy; m.x+=Math.sin(m.y/60+m.ph)*m.sw;
+    if(m.y<-40){ m.y=H+40; m.x=Math.random()*W; }
+  });
+  requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
